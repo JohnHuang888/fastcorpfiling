@@ -53,7 +53,7 @@
 
 <script>
   // Same Worker URL as in index.html (leave empty to skip the payment lookup).
-  const CHECKOUT_API = '';
+  const CHECKOUT_API = 'https://fastcorpfiling-checkout.fastcorpfiling.workers.dev';
   const id = new URLSearchParams(location.search).get('session_id');
   if (CHECKOUT_API && id) {
     fetch(CHECKOUT_API.replace(/\/$/, '') + '/session?id=' + encodeURIComponent(id))
