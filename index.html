@@ -1301,7 +1301,7 @@
     same: { label: 'Same-Day Processing', price: 100 }
   };
 
-  // Same rules as checkout-worker/pricing.js (the Worker re-checks every price).
+  // Same rules as checkout-worker/worker.js (the Worker re-checks every price).
   function stateFeeKey(id, entityType) {
     const et = (entityType || '').toLowerCase();
     const nonprofit = et.includes('nonprofit');

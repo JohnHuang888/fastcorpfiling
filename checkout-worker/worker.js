@@ -120,7 +120,7 @@ async function createCheckout(body, env, ctx) {
 
   const site = env.SITE_URL.replace(/\/$/, "");
   const p = {
-    mode: "checkout",
+    mode: "payment",
     customer_email: email,
     client_reference_id: orderRef,
     success_url: `${site}/success.html?session_id={CHECKOUT_SESSION_ID}`,
