@@ -82,7 +82,8 @@ function fail(message, status = 400) { const e = new Error(message); e.status = 
 const clean = (v, max = 200) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 
 async function loadPricing(env, ctx) {
-  const src = `${env.SITE_URL.replace(/\/$/, "")}/pricing.json`;
+  // PRICING_URL is optional, for testing prices before they are published.
+  const src = env.PRICING_URL || `${env.SITE_URL.replace(/\/$/, "")}/pricing.json`;
   const res = await fetch(src, { cf: { cacheTtl: 300, cacheEverything: true } });
   if (!res.ok) throw fail("Pricing is temporarily unavailable.", 503);
   return res.json();
