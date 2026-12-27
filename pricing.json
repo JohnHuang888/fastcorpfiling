@@ -1,6 +1,6 @@
 {
  "_readme": "Edit this file to change prices. All amounts in US dollars. null = fee varies (shares, revenue, members) and is NOT charged at checkout; you confirm it and bill it separately. State fees were compiled from public 2026 fee tables (online-filing price where states differ) on 2026-11-14 -- verify against each Secretary of State before relying on them. Publication costs (NY, AZ, NE) and state expedite fees are not included.",
- "updated": "2026-11-14",
+ "updated": "2026-12-27",
  "services": {
   "llc": {
    "label": "LLC Formation",
@@ -87,7 +87,7 @@
    "llc": 110,
    "corp": 109,
    "nonprofit": 109,
-   "annualLlc": 300,
+   "annualLlc": 400,
    "annualCorp": null
   },
   "Florida": {
@@ -238,9 +238,9 @@
    "annualCorp": 100
   },
   "New Jersey": {
-   "llc": 125,
-   "corp": 125,
-   "nonprofit": 75,
+   "llc": 100,
+   "corp": 100,
+   "nonprofit": 50,
    "annualLlc": 75,
    "annualCorp": 75
   },
