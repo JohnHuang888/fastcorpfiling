@@ -127,6 +127,7 @@ async function createCheckout(body, env, ctx) {
     success_url: `${site}/success.html?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/?checkout=canceled#order`,
     "payment_intent_data[description]": `FastCorpFiling order ${orderRef}`,
+    "payment_intent_data[receipt_email]": email, // customer always gets an emailed receipt (live mode)
     "payment_intent_data[metadata][order_ref]": orderRef,
     "metadata[order_ref]": orderRef,
     "metadata[business_name]": clean(body.bizName, 200),
