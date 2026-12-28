@@ -1,6 +1,6 @@
 {
- "_readme": "Edit this file to change prices. All amounts in US dollars. null = fee varies (shares, revenue, members) and is NOT charged at checkout; you confirm it and bill it separately. State fees were compiled from public 2026 fee tables (online-filing price where states differ) on 2026-11-14 -- verify against each Secretary of State before relying on them. Publication costs (NY, AZ, NE) and state expedite fees are not included.",
- "updated": "2026-12-27",
+ "_readme": "Edit this file to change prices. All amounts in US dollars. null = fee varies (shares, revenue, members) and is NOT charged at checkout; you confirm it and bill it separately. State fees are the ONLINE filing total for a standard small company, including fixed state portal charges, reviewed 2026-12-28. Not included: percentage or card-processing fees, publication costs (NY, AZ, NE, GA, PA), and state expedite fees. Alabama includes the required $28 name reservation. Montana annual reports are free only if filed Jan 1 - Apr 15, 2027; after that change both to 35.",
+ "updated": "2026-12-28",
  "services": {
   "llc": {
    "label": "LLC Formation",
@@ -35,9 +35,9 @@
  },
  "stateFees": {
   "Alabama": {
-   "llc": 225,
-   "corp": 225,
-   "nonprofit": 100,
+   "llc": 236,
+   "corp": 236,
+   "nonprofit": 236,
    "annualLlc": null,
    "annualCorp": null
   },
@@ -57,8 +57,8 @@
   },
   "Arkansas": {
    "llc": 45,
-   "corp": 50,
-   "nonprofit": 50,
+   "corp": 45,
+   "nonprofit": 45,
    "annualLlc": 150,
    "annualCorp": 150
   },
@@ -98,16 +98,16 @@
    "annualCorp": 150
   },
   "Georgia": {
-   "llc": 100,
-   "corp": 100,
-   "nonprofit": 100,
+   "llc": 110,
+   "corp": 110,
+   "nonprofit": 110,
    "annualLlc": 60,
    "annualCorp": 60
   },
   "Hawaii": {
    "llc": 51,
-   "corp": 50,
-   "nonprofit": 25,
+   "corp": 51,
+   "nonprofit": 26,
    "annualLlc": 12.5,
    "annualCorp": 15
   },
@@ -121,14 +121,14 @@
   "Illinois": {
    "llc": 150,
    "corp": null,
-   "nonprofit": 50,
+   "nonprofit": 75,
    "annualLlc": 75,
    "annualCorp": null
   },
   "Indiana": {
    "llc": 95,
    "corp": 95,
-   "nonprofit": 20,
+   "nonprofit": 30,
    "annualLlc": 32,
    "annualCorp": 32
   },
@@ -144,7 +144,7 @@
    "corp": 85,
    "nonprofit": 20,
    "annualLlc": 90,
-   "annualCorp": null
+   "annualCorp": 90
   },
   "Kentucky": {
    "llc": 40,
@@ -155,10 +155,10 @@
   },
   "Louisiana": {
    "llc": 125,
-   "corp": 75,
-   "nonprofit": 60,
+   "corp": 95,
+   "nonprofit": 95,
    "annualLlc": 35,
-   "annualCorp": 30
+   "annualCorp": 35
   },
   "Maine": {
    "llc": 175,
@@ -175,11 +175,11 @@
    "annualCorp": 300
   },
   "Massachusetts": {
-   "llc": 500,
-   "corp": 275,
-   "nonprofit": 35,
-   "annualLlc": 500,
-   "annualCorp": 125
+   "llc": 520,
+   "corp": 265,
+   "nonprofit": 41,
+   "annualLlc": 520,
+   "annualCorp": 110
   },
   "Michigan": {
    "llc": 50,
@@ -213,13 +213,13 @@
    "llc": 35,
    "corp": 35,
    "nonprofit": 20,
-   "annualLlc": 20,
-   "annualCorp": 20
+   "annualLlc": 0,
+   "annualCorp": 0
   },
   "Nebraska": {
    "llc": 100,
    "corp": 100,
-   "nonprofit": null,
+   "nonprofit": 25,
    "annualLlc": 25,
    "annualCorp": null
   },
@@ -231,11 +231,11 @@
    "annualCorp": 650
   },
   "New Hampshire": {
-   "llc": 100,
-   "corp": 100,
+   "llc": 102,
+   "corp": 102,
    "nonprofit": 25,
-   "annualLlc": 100,
-   "annualCorp": 100
+   "annualLlc": 102,
+   "annualCorp": 102
   },
   "New Jersey": {
    "llc": 100,
@@ -259,11 +259,11 @@
    "annualCorp": 9
   },
   "North Carolina": {
-   "llc": 125,
-   "corp": 125,
-   "nonprofit": 60,
-   "annualLlc": 200,
-   "annualCorp": 25
+   "llc": 128,
+   "corp": 128,
+   "nonprofit": 63,
+   "annualLlc": 203,
+   "annualCorp": 21
   },
   "North Dakota": {
    "llc": 135,
@@ -284,7 +284,7 @@
    "corp": 50,
    "nonprofit": 25,
    "annualLlc": 25,
-   "annualCorp": null
+   "annualCorp": 0
   },
   "Oregon": {
    "llc": 100,
@@ -301,14 +301,14 @@
    "annualCorp": 7
   },
   "Rhode Island": {
-   "llc": 150,
-   "corp": 230,
-   "nonprofit": 35,
-   "annualLlc": 50,
-   "annualCorp": 50
+   "llc": 156,
+   "corp": 238,
+   "nonprofit": 37.5,
+   "annualLlc": 52.5,
+   "annualCorp": 52.5
   },
   "South Carolina": {
-   "llc": 110,
+   "llc": 125,
    "corp": 135,
    "nonprofit": 25,
    "annualLlc": 0,
@@ -344,7 +344,7 @@
   },
   "Vermont": {
    "llc": 155,
-   "corp": 125,
+   "corp": 155,
    "nonprofit": 155,
    "annualLlc": 45,
    "annualCorp": 60
@@ -359,23 +359,23 @@
   "Washington": {
    "llc": 200,
    "corp": 200,
-   "nonprofit": 40,
+   "nonprofit": 60,
    "annualLlc": 70,
    "annualCorp": 70
   },
   "West Virginia": {
-   "llc": 100,
-   "corp": 100,
-   "nonprofit": 25,
-   "annualLlc": 25,
-   "annualCorp": 25
+   "llc": 101,
+   "corp": 101,
+   "nonprofit": 26,
+   "annualLlc": 26,
+   "annualCorp": 26
   },
   "Wisconsin": {
    "llc": 130,
    "corp": 100,
    "nonprofit": 35,
    "annualLlc": 25,
-   "annualCorp": 40
+   "annualCorp": 25
   },
   "Wyoming": {
    "llc": 100,
