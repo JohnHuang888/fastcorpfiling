@@ -1,6 +1,6 @@
 {
- "_readme": "Edit this file to change prices. All amounts in US dollars. null = fee varies (shares, revenue, members) and is NOT charged at checkout; you confirm it and bill it separately. State fees are the ONLINE filing total for a standard small company, including fixed state portal charges, reviewed 2026-12-28. Not included: percentage or card-processing fees, publication costs (NY, AZ, NE, GA, PA), and state expedite fees. Alabama includes the required $28 name reservation. Montana annual reports are free only if filed Jan 1 - Apr 15, 2027; after that change both to 35.",
- "updated": "2026-12-28",
+ "_readme": "Edit this file to change prices. All amounts in US dollars. null = fee varies (shares, revenue, members) and is NOT charged at checkout; you confirm it and bill it separately. State fees are the ONLINE filing total for a standard small company, including fixed state portal charges, reviewed 2026-12-28. Not included: percentage or card-processing fees, publication costs (NY, AZ, NE, GA, PA), and state expedite fees. Alabama includes the required $28 name reservation. Montana annual reports are free only if filed Jan 1 - Apr 15, 2027; after that change both to 35. New York raChange/raChangeNonprofit = state fee to name us as agent for a company that already exists. Changing the ra price affects new customers only.",
+ "updated": "2026-12-29",
  "services": {
   "llc": {
    "label": "LLC Formation",
@@ -17,6 +17,14 @@
   "annual": {
    "label": "Annual Report",
    "price": 99
+  },
+  "ra": {
+   "label": "New York Registered Agent (1 year)",
+   "price": 99,
+   "interval": "year",
+   "states": [
+    "New York"
+   ]
   }
  },
  "speed": {
@@ -256,7 +264,9 @@
    "corp": 125,
    "nonprofit": 75,
    "annualLlc": 9,
-   "annualCorp": 9
+   "annualCorp": 9,
+   "raChange": 30,
+   "raChangeNonprofit": 20
   },
   "North Carolina": {
    "llc": 128,

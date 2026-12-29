@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancel or Manage Renewal – FastCorpFiling</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+
+<div class="topbar">
+  🇺🇸 Serving all 50 states &nbsp;|&nbsp; <span>Same-day prep available</span> &nbsp;|&nbsp; Questions? Email us: <span>support@fastcorpfiling.com</span>
+</div>
+
+<nav>
+  <a href="index.html" class="logo">
+    FastCorpFiling
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#how">How It Works</a></li>
+    <li><a href="index.html#states">All 50 States</a></li>
+    <li><a href="index.html#faq">FAQ</a></li>
+    <li><a href="index.html#order" class="nav-cta">Start Filing →</a></li>
+  </ul>
+</nav>
+
+<header class="page-header">
+  <h1>Cancel or Manage Your Renewal</h1>
+  <p>For New York Registered Agent customers.</p>
+</header>
+
+<main class="legal-content">
+
+<div class="contact-block" id="unavailable" style="display:none"><strong>The online page isn't available right now.</strong> Email <a href="mailto:support@fastcorpfiling.com?subject=Cancel%20registered%20agent%20renewal">support@fastcorpfiling.com</a> with your company name and we'll cancel your renewal for you.</div>
+
+<h2>Cancel online</h2>
+<ol>
+  <li>Click the button below. It opens a secure page run by Stripe, our payment company.</li>
+  <li>Enter the email address you used for your order. Stripe emails you a sign-in link.</li>
+  <li>Choose your registered agent service and click cancel. You can also change your card or see past invoices there.</li>
+</ol>
+<p><a href="https://fastcorpfiling-checkout.fastcorpfiling.workers.dev/manage" style="display:inline-block;background:#0b1628;color:#fff;padding:14px 26px;border-radius:8px;text-decoration:none;font-weight:600;">Cancel or manage renewal</a></p>
+
+<h2>What happens after you cancel</h2>
+<ul>
+  <li>You won't be charged again.</li>
+  <li>We stay your registered agent until the end of the year you paid for.</li>
+  <li>Before then, file a change with New York State to remove or replace us as agent. Email us if you'd like help.</li>
+</ul>
+
+<p>Prefer email? Write to <a href="mailto:support@fastcorpfiling.com">support@fastcorpfiling.com</a> or call 718-888-9396. See our <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a>.</p>
+
+</main>
+
+<script>
+  if (new URLSearchParams(location.search).get('unavailable')) document.getElementById('unavailable').style.display = 'block';
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="index.html" class="footer-logo">FastCorpFiling</a>
+        <p class="footer-desc">Professional business formation services in all 50 states. Fast, reliable, and affordable.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="index.html#order">LLC Formation</a></li>
+          <li><a href="index.html#order">Corporation Filing</a></li>
+          <li><a href="index.html#order">EIN / Tax ID</a></li>
+          <li><a href="index.html#order">Annual Report</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#testimonials">Our Promise</a></li>
+          <li><a href="index.html#how">How It Works</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:support@fastcorpfiling.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="refund.html">Refund Policy</a></li>
+          <li><a href="manage.html">Cancel or Manage Renewal</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FastCorpFiling.com · All rights reserved.</span>
+      <span>FastCorpFiling is a document preparation service and is not a law firm. We do not provide legal, tax, or financial advice.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

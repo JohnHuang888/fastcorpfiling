@@ -44,6 +44,11 @@
   <li>Your stamped documents will be delivered to your inbox as soon as the state returns them.</li>
 </ul>
 
+<div id="renewal" style="display:none">
+<h2>Your yearly renewal</h2>
+<p>Your New York Registered Agent service renews automatically every year, at the yearly price shown at checkout, until you cancel. You can cancel online anytime before the renewal date on our <a href="manage.html">Cancel or Manage Renewal page</a>. Please print or save this page for your records.</p>
+</div>
+
 <p>Questions? Email <a href="mailto:support@fastcorpfiling.com">support@fastcorpfiling.com</a> or call 718-888-9396. Please include your order number.</p>
 
 <p><a href="index.html">← Back to FastCorpFiling</a></p>
@@ -60,6 +65,7 @@
       .then(s => {
         if (!s) return;
         const box = document.getElementById('details');
+        if (s.renews) document.getElementById('renewal').style.display = 'block';
         if (!s.paid) {
           document.getElementById('title').textContent = 'Payment Processing';
           document.getElementById('subtitle').textContent = "We'll email you as soon as your payment is confirmed.";
@@ -106,6 +112,7 @@
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="refund.html">Refund Policy</a></li>
+          <li><a href="manage.html">Cancel or Manage Renewal</a></li>
           <li><a href="disclaimer.html">Disclaimer</a></li>
         </ul>
       </div>

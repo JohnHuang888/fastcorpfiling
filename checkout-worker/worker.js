@@ -1,9 +1,10 @@
 // FastCorpFiling checkout API — a Cloudflare Worker.
 // POST /create-checkout  -> creates a Stripe Checkout Session, returns { url }
 // GET  /session?id=cs_…  -> minimal payment status for the success page
+// GET  /manage          -> Stripe page where customers cancel renewals or change cards
 
 const STRIPE_API = "https://api.stripe.com/v1";
-const SERVICES = ["llc", "corp", "ein", "annual"];
+const SERVICES = ["llc", "corp", "ein", "annual", "ra"];
 
 export default {
   async fetch(request, env, ctx) {
@@ -29,6 +30,7 @@ export default {
       if (request.method === "GET" && url.pathname === "/session") {
         return json(await getSession(url.searchParams.get("id"), env));
       }
+      if (request.method === "GET" && url.pathname === "/manage") return manageSubscription(env);
       return json({ error: "Not found" }, 404);
     } catch (err) {
       const status = err.status || 400;
@@ -59,8 +61,17 @@ function computeOrder(pricing, { services, speed, entityType, state }) {
     const svc = pricing.services[id];
     if (!svc || seen.has(id)) throw new Error("Invalid service");
     seen.add(id);
-    lines.push({ label: svc.label, cents: Math.round(svc.price * 100) });
+    if (svc.states && !svc.states.includes(state)) throw fail(`${svc.label} is only available in ${svc.states.join(", ")}.`);
+    lines.push({ label: svc.label, cents: Math.round(svc.price * 100), ...(svc.interval ? { interval: svc.interval } : {}) });
     if (id === "ein") continue;
+    if (id === "ra") {
+      // New companies name the agent in the formation filing. Existing ones file a Certificate of Change.
+      const change = /nonprofit/i.test(entityType || "") ? fees.raChangeNonprofit : fees.raChange;
+      if (!services.includes("llc") && !services.includes("corp") && change > 0) {
+        lines.push({ label: `${state} state fee – Certificate of Change`, cents: Math.round(change * 100) });
+      }
+      continue;
+    }
     const key = stateFeeKey(id, entityType);
     const fee = key ? fees[key] : null;
     const feeLabel = `${state} state fee – ${svc.label}`;
@@ -139,15 +150,27 @@ async function createCheckout(body, env, ctx) {
     "metadata[phone]": clean(body.phone, 40),
     "metadata[state_fees_billed_separately]": order.pending.join("; ").slice(0, 490) || "none",
   };
-  if (order.pending.length) {
-    p["custom_text[submit][message]"] =
-      "Some state fees vary and are not included here. We'll confirm them and bill separately before filing.";
+  const notes = [];
+  if (order.pending.length) notes.push("Some state fees vary and are not included here. We'll confirm them and bill separately before filing.");
+  const renewing = order.lines.find(l => l.interval);
+  if (renewing) {
+    if (body.autoRenewConsent !== true) throw fail("Please agree to the yearly renewal terms.");
+    const terms = `${renewing.label} renews automatically every ${renewing.interval} at $${(renewing.cents / 100).toFixed(2)} until you cancel. Cancel online anytime before the renewal date at ${site}/manage.html`;
+    notes.push(terms);
+    p.mode = "subscription"; // one-time items are charged on the first invoice only
+    for (const k of Object.keys(p)) if (k.startsWith("payment_intent_data")) delete p[k];
+    p["subscription_data[description]"] = terms.slice(0, 500);
+    p["subscription_data[metadata][order_ref]"] = orderRef;
+    p["subscription_data[metadata][business_name]"] = clean(body.bizName, 200);
+    p["metadata[auto_renew_consent]"] = `agreed ${new Date().toISOString()}`;
   }
+  if (notes.length) p["custom_text[submit][message]"] = notes.join(" ");
   order.lines.forEach((l, i) => {
     p[`line_items[${i}][quantity]`] = "1";
     p[`line_items[${i}][price_data][currency]`] = "usd";
     p[`line_items[${i}][price_data][unit_amount]`] = String(l.cents);
     p[`line_items[${i}][price_data][product_data][name]`] = l.label;
+    if (l.interval) p[`line_items[${i}][price_data][recurring][interval]`] = l.interval;
   });
 
   const session = await stripe(env, "/checkout/sessions", p);
@@ -161,5 +184,22 @@ async function getSession(id, env) {
     paid: s.payment_status === "paid",
     amountTotal: s.amount_total,
     orderRef: s.client_reference_id || null,
+    renews: s.mode === "subscription",
   };
+}
+
+// Stripe's own sign-in page (it emails the customer a link), where they can cancel or change cards.
+async function manageSubscription(env) {
+  const site = env.SITE_URL.replace(/\/$/, "");
+  const go = to => new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store" } });
+  try {
+    const list = await stripe(env, "/billing_portal/configurations?active=true&limit=100", null, "GET");
+    // Turned on once in Stripe: Settings > Billing > Customer portal > Activate link.
+    const cfg = list.data.find(c => c.login_page?.enabled && c.login_page.url && c.features?.subscription_cancel?.enabled);
+    if (!cfg) throw new Error("Customer portal link is not active in Stripe");
+    return go(cfg.login_page.url);
+  } catch (err) {
+    console.error("manage", err);
+    return go(`${site}/manage.html?unavailable=1`);
+  }
 }

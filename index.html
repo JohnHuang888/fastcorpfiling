@@ -257,7 +257,7 @@
   #services { background: var(--white); }
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 24px;
   }
   .service-card {
@@ -452,6 +452,7 @@
     align-items: flex-start;
     gap: 10px;
   }
+  .service-option:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .service-option input[type="checkbox"] { display: none; }
   .service-option.checked {
     border-color: var(--gold);
@@ -898,6 +899,19 @@
         </ul>
         <div class="service-price">Starting at <strong>$99</strong> + state fees</div>
       </div>
+      <div class="service-card">
+        <div class="service-icon">📬</div>
+        <h3>New York Registered Agent</h3>
+        <p>We accept lawsuits and official notices for your New York company at our Flushing office and send them to you.</p>
+        <ul class="service-features">
+          <li>Flushing, NY street address</li>
+          <li>Staffed Monday to Friday, 9am to 5pm</li>
+          <li>Documents scanned and emailed to you</li>
+          <li>For new or existing companies</li>
+          <li>Cancel renewal online anytime</li>
+        </ul>
+        <div class="service-price"><strong>$99</strong> per year, renews yearly</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1004,6 +1018,15 @@
                   <div class="service-option-desc">State annual/biennial filing</div>
                 </div>
               </div>
+              <div class="service-option" data-price="99" data-id="ra">
+                <input type="checkbox" name="service" value="ra">
+                <span class="service-option-icon">📬</span>
+                <div class="service-option-info">
+                  <div class="service-option-name">NY Registered Agent</div>
+                  <div class="service-option-price">$99 per year</div>
+                  <div class="service-option-desc">New York companies only · renews yearly</div>
+                </div>
+              </div>
             </div>
 
             <!-- BUSINESS INFORMATION -->
@@ -1091,6 +1114,15 @@
             <input type="hidden" name="order_ref" id="hiddenOrderRef" value="">
             <input type="hidden" name="payment_method" value="Stripe Checkout (customer sent to pay online; check Stripe for payment)">
 
+            <div id="raConsentBox" style="display:none;border:2px solid var(--gold);border-radius:8px;padding:16px;margin-bottom:18px;font-size:14px;line-height:1.6;color:var(--navy);">
+              <strong>Yearly renewal terms</strong>
+              <p style="margin:6px 0 12px;">New York Registered Agent service costs <strong><span class="raPrice">$99</span> for the first year</strong>. It then <strong>renews automatically every year at <span class="raPrice">$99</span></strong>, charged to your card, until you cancel. You can <a href="manage.html" target="_blank" style="color:var(--navy);text-decoration:underline;">cancel online</a> anytime before the renewal date. We'll email you a reminder 15 to 45 days before each renewal.</p>
+              <label for="raConsent" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:500;text-transform:none;letter-spacing:0;">
+                <input type="checkbox" id="raConsent" name="auto_renew_consent" value="Yes, agreed to automatic yearly renewal" style="width:20px;height:20px;flex-shrink:0;margin:1px 0 0;">
+                <span style="color:var(--navy);">I agree to the automatic yearly renewal described above.</span>
+              </label>
+            </div>
+
             <button type="submit" class="submit-btn" id="submitBtn">
               Continue to Secure Payment <span id="submitTotal"></span>
             </button>
@@ -1173,7 +1205,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">What is a registered agent and do I need one? <span class="faq-chevron">▼</span></div>
-        <div class="faq-a">A registered agent is required in every state where your business is formed or registered. The agent must have a physical street address in that state and be available during business hours to receive official mail and legal notices. You can serve as your own agent, designate someone in your company, or hire a commercial registered agent service. We do not currently offer registered agent service, but we're happy to refer you to providers we recommend.</div>
+        <div class="faq-a">A registered agent is required in every state where your business is formed or registered. The agent must have a physical street address in that state and be available during business hours to receive official mail and legal notices. You can serve as your own agent, designate someone in your company, or hire a commercial registered agent service. In New York, naming a registered agent is optional, because the Secretary of State already accepts legal papers for every company. We offer registered agent service for New York companies at $99 per year. For other states, we're happy to refer you to a provider.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Do state filing fees cost extra? <span class="faq-chevron">▼</span></div>
@@ -1227,6 +1259,7 @@
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="refund.html">Refund Policy</a></li>
+          <li><a href="manage.html">Cancel or Manage Renewal</a></li>
           <li><a href="disclaimer.html">Disclaimer</a></li>
         </ul>
       </div>
@@ -1295,7 +1328,8 @@
 
   const fallbackServices = {
     llc: { label: 'LLC Formation', price: 49 }, corp: { label: 'Corporation (Inc.)', price: 79 },
-    ein: { label: 'EIN / Tax ID', price: 49 }, annual: { label: 'Annual Report', price: 99 }
+    ein: { label: 'EIN / Tax ID', price: 49 }, annual: { label: 'Annual Report', price: 99 },
+    ra: { label: 'New York Registered Agent (1 year)', price: 99, interval: 'year', states: ['New York'] }
   };
   const fallbackSpeed = {
     standard: { label: 'Standard Processing', price: 0 },
@@ -1330,9 +1364,16 @@
     const fees = pricing && sel.state ? pricing.stateFees[sel.state] : null;
     const lines = [], pending = [];
     sel.services.forEach(id => {
-      const svc = services[id];
+      const svc = services[id] || fallbackServices[id];
       lines.push({ label: svc.label, amount: svc.price });
       if (id === 'ein') return;
+      if (id === 'ra') {
+        // New companies name the agent in the formation filing. Existing ones file a Certificate of Change.
+        if (sel.services.includes('llc') || sel.services.includes('corp')) return;
+        const change = fees && (/nonprofit/i.test(sel.entityType) ? fees.raChangeNonprofit : fees.raChange);
+        if (change > 0) lines.push({ label: `${sel.state} state fee – Certificate of Change`, amount: change });
+        return;
+      }
       const feeLabel = `${sel.state || 'State'} state fee – ${svc.label}`;
       if (!sel.state || !fees) { pending.push({ label: 'State fee – ' + svc.label, why: sel.state ? 'loading…' : 'select state' }); return; }
       const key = stateFeeKey(id, sel.entityType);
@@ -1354,6 +1395,11 @@
     const summaryDiv = document.getElementById('summaryLines');
     const totalDiv = document.getElementById('summaryTotal');
     const submitTotal = document.getElementById('submitTotal') || {};
+    const ra = sel.services.includes('ra');
+    document.getElementById('raConsentBox').style.display = ra ? 'block' : 'none';
+    if (!ra) document.getElementById('raConsent').checked = false;
+    const raPrice = money(((pricing && pricing.services.ra) || fallbackServices.ra).price);
+    document.querySelectorAll('.raPrice').forEach(e => e.textContent = raPrice);
 
     if (sel.services.length === 0) {
       summaryDiv.innerHTML = '<div style="color:rgba(255,255,255,0.4);font-style:italic;font-size:13px;">No services selected yet.</div>';
@@ -1367,6 +1413,7 @@
       `<div class="summary-line"><span>${esc(l.label)}</span><span class="price">${money(l.amount)}</span></div>`).join('');
     html += order.pending.map(p =>
       `<div class="summary-line" style="color:rgba(255,255,255,0.55);font-size:13px;"><span>${esc(p.label)}</span><span>${esc(p.why)}</span></div>`).join('');
+    if (ra) html += `<div class="summary-line" style="color:rgba(255,255,255,0.75);font-size:13px;"><span>Registered agent renews yearly</span><span>${raPrice}/year</span></div>`;
     summaryDiv.innerHTML = html;
     totalDiv.style.display = 'flex';
     document.getElementById('totalAmount').textContent = money(order.total);
@@ -1386,6 +1433,7 @@
       const cb = opt.querySelector('input[type="checkbox"]');
       cb.checked = !cb.checked;
       opt.classList.toggle('checked', cb.checked);
+      if (opt.dataset.id === 'ra' && cb.checked && !stateSelect.value) stateSelect.value = 'New York';
       updateSummary();
     });
   });
@@ -1450,6 +1498,10 @@
       form.scrollIntoView({behavior:'smooth', block:'start'});
       return;
     }
+    if (getSelection().services.includes('ra')) {
+      if (stateSelect.value !== 'New York') return showError('Registered agent service is available for New York companies only. Choose New York as the state, or remove that service.');
+      if (!document.getElementById('raConsent').checked) return showError('Please check the box to agree to the yearly renewal terms for registered agent service.');
+    }
     document.getElementById('formError').style.display = 'none';
 
     updateSummary(); // refresh hidden fields before the button text changes
@@ -1504,7 +1556,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...sel, orderRef,
+          ...sel, orderRef, autoRenewConsent: document.getElementById('raConsent').checked,
           email: get('email'), bizName: get('bizName'),
           firstName: get('firstName'), lastName: get('lastName'), phone: get('phone')
         })
